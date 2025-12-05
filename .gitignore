@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+env/
+venv/
+ENV/
+
+# Environment variables
+.env
+
+# FAISS / vector store files
+*.txt
+*.faiss
+*.index
+*.npy
+
+# Pytest cache
+.pytest_cache/
+.coverage
+
+# IDEs / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
