@@ -5,28 +5,41 @@ from dotenv import load_dotenv
 load_dotenv()
 
 OLLAMA_HOST = "http://localhost:11434"
-MODEL_NAME = os.getenv("OLLAMA_MODEL")
-# print(MODEL_NAME)
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "nomic-embed-text")
 
 def get_embedding(text):
     """
     Get embedding vector from Ollama
+    Returns a list of floats representing the embedding
     """
     url = f"{OLLAMA_HOST}/api/embeddings"
     payload = {
-        "model": MODEL_NAME,
+        "model": EMBEDDING_MODEL,
         "prompt": text 
     }
 
-    response = requests.post(url, json=payload)
-    response.raise_for_status()
+    try:
+        response = requests.post(url, json=payload)
+        response.raise_for_status()
+        data = response.json()
+        return data.get("embedding", [])
+    except requests.exceptions.HTTPError as e:
+        print(f"Error getting embedding: {e}")
+        print(f"Response: {response.text}")
+        print(f"Model: {EMBEDDING_MODEL}")
+        raise
 
-    data = response.json()
-    return data.get("embedding", [])
+def embed(text):
+    """
+    Alias for get_embedding to match main script interface
+    Returns embedding vector as list
+    """
+    return get_embedding(text)
 
 def chunk_embedding(chunks):
     """
     Get embeddings for list of chunks
+    Returns list of dicts with 'text' and 'embedding' keys
     """
     res = []
     for chunk in chunks:
